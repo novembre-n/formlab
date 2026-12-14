@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/FormLab.Api/FormLab.Api.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/FormLab.Api.Tests/FormLab.Api.Tests.csproj" />
+  </Folder>
+</Solution>
