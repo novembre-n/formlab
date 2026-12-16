@@ -1,4 +1,6 @@
 using FluentValidation;
+using FormLab.Api.Data;
+using Microsoft.EntityFrameworkCore;
 
 namespace FormLab.Api.Features.Profiles;
 
@@ -6,7 +8,7 @@ public sealed class ProfileValidator : AbstractValidator<ProfileRequest>
 {
     private static readonly DateOnly MinBirthday = new(1900, 1, 1);
 
-    public ProfileValidator(TimeProvider timeProvider)
+    public ProfileValidator(TimeProvider timeProvider, AppDbContext db)
     {
         RuleFor(x => x.Nickname)
             .Cascade(CascadeMode.Stop)
@@ -20,7 +22,10 @@ public sealed class ProfileValidator : AbstractValidator<ProfileRequest>
             .NotEmpty()
             .MaximumLength(254)
             .Matches(@"^[^@\s]+@[^@\s]+\.[A-Za-z]{2,}$")
-            .WithMessage("The email is not valid.");
+            .WithMessage("The email is not valid.")
+            .MustAsync(async (email, cancellationToken) =>
+                   !await db.Profiles.AnyAsync(p => p.Email == email, cancellationToken))
+            .WithMessage("The email is already in use.");
 
         RuleFor(x => x.Phone)
             .Cascade(CascadeMode.Stop)
