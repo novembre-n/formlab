@@ -1,0 +1,12 @@
+services:
+  app:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      ConnectionStrings__Default: "Data Source=/data/formlab.db"
+    volumes:
+      - sqlite-data:/data
+
+volumes:
+  sqlite-data:
